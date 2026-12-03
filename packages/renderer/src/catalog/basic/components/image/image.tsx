@@ -1,16 +1,18 @@
 import { ImageApi } from '@a2ui/web_core/v0_9/basic_catalog/api'
+import { ImageApi as ImageApiV1 } from '@a2ui/web_core/catalogs/basic/v1/components'
 import { useEffect, useState } from 'react'
 import type { ImageStyle } from 'react-native'
 import { Image as RNImage, StyleSheet } from 'react-native'
 
 import { createComponentImplementation } from '../../../../adapter'
+import type { ResolvedComponentProps } from '../../../../react_component_implementation'
 import { useComponentStyles } from '../../../../styles/styles'
 import { getWeightStyle } from '../../styles/utils'
 import { mapFit, resolveImageBox } from './utils'
 import { LARGE_FEATURE_MAX_HEIGHT, SMALL_FEATURE_MAX_WIDTH } from './constants'
 import type { ImageIntrinsicSize } from './types'
 
-export const Image = createComponentImplementation(ImageApi, ({ props }) => {
+const RenderImage = ({ props }: ResolvedComponentProps<typeof ImageApiV1>) => {
   // MARK: Variables + States
 
   const styles = useComponentStyles('Image', imageStyles)
@@ -110,7 +112,10 @@ export const Image = createComponentImplementation(ImageApi, ({ props }) => {
       }}
     />
   )
-})
+}
+
+export const Image = createComponentImplementation(ImageApi, RenderImage)
+export const ImageV1 = createComponentImplementation(ImageApiV1, RenderImage)
 
 // MARK: Styles
 

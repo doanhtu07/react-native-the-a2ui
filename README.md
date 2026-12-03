@@ -27,25 +27,45 @@ const { withA2ui } = require('@the-a2ui/renderer/metro')
 module.exports = withA2ui(getDefaultConfig(__dirname))
 ```
 
+## Protocols
+
+| Protocol | Catalog          | Status    |
+| -------- | ---------------- | --------- |
+| v0.9     | `basicCatalog`   | Supported |
+| v1.0     | `basicCatalogV1` | Supported |
+
+Register both catalogs to render either protocol version:
+
+```ts
+import { MessageProcessor } from '@a2ui/web_core'
+import { basicCatalog, basicCatalogV1 } from '@the-a2ui/renderer'
+
+const processor = new MessageProcessor([basicCatalog, basicCatalogV1])
+```
+
+Each surface uses one protocol version. v1.0 adds `@path` / `@call` bindings,
+`@checks`, `@accessibility`, Markdown headings in `Text`, and
+`TextField.placeholder`. v0.8 is not supported.
+
 ## Catalog
 
 ### Supported (13)
 
-| Component    | Built with                | Notes                                                                                                                                               |
-| ------------ | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Text         | `Text`                    | No markdown rendering. Markers (`**`, `#`, `` ` ``, …) are stripped and plain text is shown, per the spec's fallback. Variants h1–h5, caption, body |
-| Image        | `Image`                   | `fit` → `resizeMode`; variants icon, avatar, small/medium/large feature, header                                                                     |
-| Row          | `View`                    | `justify`/`align` → flexbox; `weight` → `flex`                                                                                                      |
-| Column       | `View`                    | Same as Row                                                                                                                                         |
-| List         | `FlatList`                | Virtualized vertical or horizontal list; template children                                                                                          |
-| Card         | `View`                    | Shadow on iOS, `elevation` on Android; exactly one child                                                                                            |
-| Divider      | `View`                    | Hairline, horizontal or vertical                                                                                                                    |
-| Tabs         | `Pressable` + `View`      | Local `selectedIndex`; renders only the active child                                                                                                |
-| Modal        | `Modal`                   | Trigger child opens it; close button and backdrop tap close it                                                                                      |
-| Button       | `Pressable`               | Variants default/primary/borderless; `primaryColor`; disabled when `isValid === false`                                                              |
-| TextField    | `TextInput`               | `multiline` for longText, `keyboardType="numeric"`, `secureTextEntry` for obscured; validation errors                                               |
-| CheckBox     | `Switch`                  | The spec allows "a native checkbox or toggle switch"                                                                                                |
-| ChoicePicker | `Pressable` + `TextInput` | Chips or list; filter input when `filterable` (case-insensitive substring match)                                                                    |
+| Component    | Built with                | Notes                                                                                                                                                                                             |
+| ------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Text         | `Text`                    | No full markdown rendering. v0.9 uses `variant` h1–h5/caption/body and shows markers (`**`, `#`, `` ` ``, …) verbatim. v1.0 parses a leading `#`–`#####` heading and shows other markers verbatim |
+| Image        | `Image`                   | `fit` → `resizeMode`; variants icon, avatar, small/medium/large feature, header                                                                                                                   |
+| Row          | `View`                    | `justify`/`align` → flexbox; `weight` → `flex`                                                                                                                                                    |
+| Column       | `View`                    | Same as Row                                                                                                                                                                                       |
+| List         | `FlatList`                | Virtualized vertical or horizontal list; template children                                                                                                                                        |
+| Card         | `View`                    | Shadow on iOS, `elevation` on Android; exactly one child                                                                                                                                          |
+| Divider      | `View`                    | Hairline, horizontal or vertical                                                                                                                                                                  |
+| Tabs         | `Pressable` + `View`      | Local `selectedIndex`; renders only the active child                                                                                                                                              |
+| Modal        | `Modal`                   | Trigger child opens it; close button and backdrop tap close it                                                                                                                                    |
+| Button       | `Pressable`               | Variants default/primary/borderless; `primaryColor`; disabled when `isValid === false`                                                                                                            |
+| TextField    | `TextInput`               | `multiline` for longText, `keyboardType="numeric"`, `secureTextEntry` for obscured; validation errors; v1.0 `placeholder`                                                                         |
+| CheckBox     | `Switch`                  | The spec allows "a native checkbox or toggle switch"                                                                                                                                              |
+| ChoicePicker | `Pressable` + `TextInput` | Chips or list; filter input when `filterable` (case-insensitive substring match)                                                                                                                  |
 
 **NOTES**:
 

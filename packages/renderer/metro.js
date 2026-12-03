@@ -23,6 +23,10 @@ const VIRTUAL_SUBPATHS = {
     'v0_9/basic_catalog/components/basic_components.js',
   '@a2ui/web_core/v0_9/basic_catalog/functions':
     'v0_9/basic_catalog/functions/basic_functions.js',
+  '@a2ui/web_core/catalogs/basic/v1/components':
+    'catalogs/basic/v1/components/basic_components.js',
+  '@a2ui/web_core/catalogs/basic/v1/functions':
+    'catalogs/basic/v1/functions/basic_functions.js',
   '@a2ui/web_core/universal/basic_catalog/theme':
     'universal/basic_catalog/theme.js',
 }

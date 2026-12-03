@@ -1,10 +1,9 @@
 # Supporting A2UI Protocol v1.0 alongside v0.9
 
-Status: **blocked on `@a2ui/web_core@0.16.0`**. The renderer is currently on
-`@a2ui/web_core@0.15.0` and renders v0.9 surfaces only. The plan below adds a
-v1.0 catalog without dropping v0.9.
+Status: **implemented** on `@a2ui/web_core@0.16.1`. The renderer exports
+`basicCatalogV1` alongside `basicCatalog`; v0.9 behavior is unchanged.
 
-Last verified: 2026-11-22 against the repo and npm.
+Last verified: 2026-12-02 against the repo and npm.
 
 ## TL;DR
 
@@ -328,10 +327,10 @@ opt in.
 
 ### Phase 0 — unblock
 
-- [ ] Wait for `@a2ui/web_core@0.16.0` to appear on npm.
-- [ ] Bump `packages/renderer` (`peerDependencies` / dev dependency) and
+- [x] Wait for `@a2ui/web_core@0.16.0` to appear on npm.
+- [x] Bump `packages/renderer` (`peerDependencies` / dev dependency) and
       `apps/example-expo` (`@a2ui/web_core`) to `0.16.0`.
-- [ ] Run `pnpm typecheck` and the test suite; fix `ResolveA2uiProp` fallout.
+- [x] Run `pnpm typecheck` and the test suite; fix `ResolveA2uiProp` fallout.
 
 ### Phase 1 — v1.0 catalog
 
@@ -367,10 +366,10 @@ export const basicCatalogV1 = new Catalog(
 
 ### Phase 2 — components
 
-- [ ] `text.tsx`: v1 API binding + Markdown heading parsing.
-- [ ] `text-field.tsx`: v1 API binding + `placeholder`.
-- [ ] Every other component: add a v1 binding (no render changes).
-- [ ] Optional: apply `props.accessibility` in a shared wrapper.
+- [x] `text.tsx`: v1 API binding + Markdown heading parsing.
+- [x] `text-field.tsx`: v1 API binding + `placeholder`.
+- [x] Every other component: add a v1 binding (no render changes).
+- [x] Optional: apply `props.accessibility` in a shared wrapper.
 
 ### Phase 3 — packaging
 
@@ -404,20 +403,20 @@ Do **not** import `@a2ui/web_core/catalogs/basic/v1` directly; it pulls
 
 ### Phase 4 — tests and example
 
-- [ ] Add `packages/renderer/src/__tests__/catalog-v1.test.ts`:
+- [x] Add `packages/renderer/src/__tests__/catalog-v1.test.ts`:
       `version: '1.0'`, inline `createSurface`, `@path`, `@checks`, `@index`,
       `@accessibility`, `@catalogId`.
-- [ ] Keep the existing v0.9 tests.
-- [ ] Add a test that one `MessageProcessor` with both catalogs renders a
+- [x] Keep the existing v0.9 tests.
+- [x] Add a test that one `MessageProcessor` with both catalogs renders a
       v0.9 and a v1.0 surface.
-- [ ] `apps/example-expo`: add a v1.0 example (or a protocol toggle on
+- [x] `apps/example-expo`: add a v1.0 example (or a protocol toggle on
       `Example`) using `version: '1.0'` and `basicCatalogV1`.
 
 ### Phase 5 — release
 
-- [ ] Changeset: **`minor`** (new feature + pre-1.0 breaking surface), per
+- [x] Changeset: **`minor`** (new feature + pre-1.0 breaking surface), per
       `docs/rules/versioning-guidelines.md`.
-- [ ] Optionally ship as `alpha`/`beta` first if the v1.0 path needs UAT.
+- [x] Optionally ship as `alpha`/`beta` first if the v1.0 path needs UAT.
 
 ## 5. What host apps and agents must change for v1.0
 
@@ -463,16 +462,16 @@ The renderer change is small; most migration work is on the producer side.
 
 ## 7. Checklist for when 0.16.0 lands
 
-- [ ] `npm view @a2ui/web_core dist-tags` shows `0.16.0`.
-- [ ] Bump renderer and example app to `0.16.0`.
-- [ ] `pnpm typecheck` and tests pass on v0.9.
-- [ ] Add `basicCatalogV1` and export it.
-- [ ] Add Metro + tsconfig virtual subpaths.
-- [ ] Add `Text` heading handling and `TextField.placeholder`.
-- [ ] Add v1.0 tests, including both versions in one processor.
-- [ ] Update the example app with a v1.0 example.
-- [ ] Add a `minor` changeset.
-- [ ] Verify a spec-compliant payload with `@accessibility`, `@checks`,
+- [x] `npm view @a2ui/web_core dist-tags` shows `0.16.0`.
+- [x] Bump renderer and example app to `0.16.0`.
+- [x] `pnpm typecheck` and tests pass on v0.9.
+- [x] Add `basicCatalogV1` and export it.
+- [x] Add Metro + tsconfig virtual subpaths.
+- [x] Add `Text` heading handling and `TextField.placeholder`.
+- [x] Add v1.0 tests, including both versions in one processor.
+- [x] Update the example app with a v1.0 example.
+- [x] Add a `minor` changeset.
+- [x] Verify a spec-compliant payload with `@accessibility`, `@checks`,
       `@catalogId`, and required `updateDataModel.value`.
 
 ## 8. References

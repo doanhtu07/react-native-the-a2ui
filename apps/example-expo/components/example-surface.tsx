@@ -3,6 +3,7 @@ import { useTheme } from 'expo-router'
 import {
   A2uiSurface,
   basicCatalog,
+  basicCatalogV1,
   type ReactComponentImplementation,
 } from '@the-a2ui/renderer'
 import { useEffect, useMemo, useState } from 'react'
@@ -28,29 +29,57 @@ export function ExampleSurface({ example }: Readonly<Props>) {
   const surface = useMemo(() => {
     const processor = new MessageProcessor<ReactComponentImplementation>([
       basicCatalog,
+      basicCatalogV1,
     ])
 
-    processor.processMessages([
-      {
-        version: 'v0.9',
-        createSurface: { surfaceId: SURFACE_ID, catalogId: basicCatalog.id },
-      },
-      {
-        version: 'v0.9',
-        updateComponents: {
-          surfaceId: SURFACE_ID,
-          components: example.components,
+    if (example.protocol === '1.0') {
+      processor.processMessages([
+        {
+          version: '1.0',
+          createSurface: {
+            surfaceId: SURFACE_ID,
+            catalogId: basicCatalogV1.id,
+          },
         },
-      },
-      {
-        version: 'v0.9',
-        updateDataModel: {
-          surfaceId: SURFACE_ID,
-          path: '/',
-          value: example.data ?? {},
+        {
+          version: '1.0',
+          updateComponents: {
+            surfaceId: SURFACE_ID,
+            components: example.components,
+          },
         },
-      },
-    ])
+        {
+          version: '1.0',
+          updateDataModel: {
+            surfaceId: SURFACE_ID,
+            path: '/',
+            value: example.data ?? {},
+          },
+        },
+      ])
+    } else {
+      processor.processMessages([
+        {
+          version: 'v0.9',
+          createSurface: { surfaceId: SURFACE_ID, catalogId: basicCatalog.id },
+        },
+        {
+          version: 'v0.9',
+          updateComponents: {
+            surfaceId: SURFACE_ID,
+            components: example.components,
+          },
+        },
+        {
+          version: 'v0.9',
+          updateDataModel: {
+            surfaceId: SURFACE_ID,
+            path: '/',
+            value: example.data ?? {},
+          },
+        },
+      ])
+    }
 
     return processor.getSurface(SURFACE_ID)
   }, [example])

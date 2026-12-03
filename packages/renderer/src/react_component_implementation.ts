@@ -12,6 +12,8 @@ import type {
   ComponentApi,
   ComponentContext,
   ComponentNode,
+  InferredComponentApiSchemaType,
+  ResolveA2uiProps,
 } from '@a2ui/web_core'
 import type React from 'react'
 import type { ZodTypeAny } from 'zod'
@@ -55,3 +57,14 @@ export type ReactA2uiComponentProps<T> = {
   buildChild: (id: string, basePath?: string) => React.ReactNode
   context: ComponentContext
 }
+
+/**
+ * What a render function receives when bound to a catalog API.
+ *
+ * Renderers shared by both basic catalogs type against the v1.0 API: its
+ * props are the more permissive shape, and v0.9 props are assignable to it.
+ * Version-specific renderers, such as `Text` and `TextField`, type against
+ * their own API instead.
+ */
+export type ResolvedComponentProps<Api extends ComponentApi> =
+  ReactA2uiComponentProps<ResolveA2uiProps<InferredComponentApiSchemaType<Api>>>

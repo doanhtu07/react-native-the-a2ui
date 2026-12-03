@@ -1,20 +1,25 @@
 import { TextApi } from '@a2ui/web_core/v0_9/basic_catalog/api'
+import { TextApi as TextApiV1 } from '@a2ui/web_core/catalogs/basic/v1/components'
 import { useMemo } from 'react'
 import { Text as RNText, StyleSheet } from 'react-native'
 
-import { createComponentImplementation } from '../../../adapter'
-import { useComponentStyles } from '../../../styles/styles'
-import { useA2uiTokens } from '../../../styles/tokens/tokens'
-import { useTextColor } from '../providers/text-color'
-import { getWeightStyle } from '../styles/utils'
-import { lightTokens, type A2uiTokens } from '../styles/tokens/tokens'
+import { createComponentImplementation } from '../../../../adapter'
+import type { ResolvedComponentProps } from '../../../../react_component_implementation'
+import { useComponentStyles } from '../../../../styles/styles'
+import { useA2uiTokens } from '../../../../styles/tokens/tokens'
+import { useTextColor } from '../../providers/text-color'
+import { getWeightStyle } from '../../styles/utils'
+import { lightTokens, type A2uiTokens } from '../../styles/tokens/tokens'
+import type { TextVariant } from './types'
+import { parseMarkdownHeading } from './utils'
 
-/**
- * Renders the text as is. Unlike `@a2ui/react`, body text isn't run through
- * a markdown renderer: markers are shown verbatim. Hosts that want markdown
- * replace Text through the catalog.
- */
-export const Text = createComponentImplementation(TextApi, ({ props }) => {
+type TextBodyProps = {
+  text: string
+  variant: TextVariant
+  weight?: number
+}
+
+const TextBody = ({ text, variant, weight }: TextBodyProps) => {
   // MARK: Variables + States
 
   const tokens = useA2uiTokens()
@@ -22,11 +27,6 @@ export const Text = createComponentImplementation(TextApi, ({ props }) => {
   const styles = useComponentStyles('Text', textStyles, tokenStyles)
 
   const textColor = useTextColor()
-
-  const text =
-    typeof props.text === 'string' ? props.text : String(props.text ?? '')
-
-  const variant = props.variant || 'body'
 
   // MARK: Preparation
 
@@ -41,13 +41,47 @@ export const Text = createComponentImplementation(TextApi, ({ props }) => {
       style={[
         { color: textColor ?? tokens.color.onBackground },
         variantStyle,
-        getWeightStyle(props.weight),
+        getWeightStyle(weight),
       ]}
     >
       {text}
     </RNText>
   )
-})
+}
+
+/**
+ * v0.9 Text: renders `text` as is. Unlike `@a2ui/react`, body text isn't run
+ * through a markdown renderer: markers are shown verbatim. Hosts that want
+ * markdown replace Text through the catalog.
+ */
+const RenderText = ({ props }: ResolvedComponentProps<typeof TextApi>) => {
+  const text =
+    typeof props.text === 'string' ? props.text : String(props.text ?? '')
+
+  return (
+    <TextBody
+      text={text}
+      variant={props.variant || 'body'}
+      weight={props.weight}
+    />
+  )
+}
+
+/** v1.0 Text: takes headings from Markdown, as the protocol moved them there. */
+const RenderTextV1 = ({ props }: ResolvedComponentProps<typeof TextApiV1>) => {
+  const rawText =
+    typeof props.text === 'string' ? props.text : String(props.text ?? '')
+
+  const { text, variant } = parseMarkdownHeading(
+    rawText,
+    props.variant || 'body',
+  )
+
+  return <TextBody text={text} variant={variant} weight={props.weight} />
+}
+
+export const Text = createComponentImplementation(TextApi, RenderText)
+export const TextV1 = createComponentImplementation(TextApiV1, RenderTextV1)
 
 // MARK: Styles
 

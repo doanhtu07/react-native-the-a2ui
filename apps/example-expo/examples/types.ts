@@ -3,7 +3,13 @@ export type Example = {
   title: string
   description?: string
 
-  /** v0.9 `updateComponents` entries; the surface renders the `root` id. */
+  /**
+   * Protocol the example is written against. Defaults to v0.9; `'1.0'` uses
+   * `basicCatalogV1` and the v1.0 message syntax (`@path`, `@checks`, …).
+   */
+  protocol?: 'v0.9' | '1.0'
+
+  /** `updateComponents` entries; the surface renders the `root` id. */
   components: Record<string, unknown>[]
 
   /** Initial data model, applied at `/`. */

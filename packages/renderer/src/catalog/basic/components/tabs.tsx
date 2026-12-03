@@ -1,62 +1,67 @@
 import { TabsApi } from '@a2ui/web_core/v0_9/basic_catalog/api'
+import { TabsApi as TabsApiV1 } from '@a2ui/web_core/catalogs/basic/v1/components'
 import { useMemo, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { createComponentImplementation } from '../../../adapter'
+import type { ResolvedComponentProps } from '../../../react_component_implementation'
 import { useComponentStyles } from '../../../styles/styles'
 import { useA2uiTokens } from '../../../styles/tokens/tokens'
 import { lightTokens, type A2uiTokens } from '../styles/tokens/tokens'
 
-export const Tabs = createComponentImplementation(
-  TabsApi,
-  ({ props, buildChild }) => {
-    // MARK: Variables + States
+const RenderTabs = ({
+  props,
+  buildChild,
+}: ResolvedComponentProps<typeof TabsApiV1>) => {
+  // MARK: Variables + States
 
-    const tokens = useA2uiTokens()
-    const tokenStyles = useMemo(() => createTabsTokenStyles(tokens), [tokens])
-    const styles = useComponentStyles('Tabs', tabsStyles, tokenStyles)
+  const tokens = useA2uiTokens()
+  const tokenStyles = useMemo(() => createTabsTokenStyles(tokens), [tokens])
+  const styles = useComponentStyles('Tabs', tabsStyles, tokenStyles)
 
-    const [selectedIndex, setSelectedIndex] = useState(0)
+  const [selectedIndex, setSelectedIndex] = useState(0)
 
-    const tabs = props.tabs || []
-    const activeTab = tabs[selectedIndex]
+  const tabs = props.tabs || []
+  const activeTab = tabs[selectedIndex]
 
-    // MARK: Renderers
+  // MARK: Renderers
 
-    return (
-      <View>
-        <View accessibilityRole="tablist" style={styles.tabsHeaders}>
-          {tabs.map((tab, i) => {
-            const isActive = selectedIndex === i
+  return (
+    <View>
+      <View accessibilityRole="tablist" style={styles.tabsHeaders}>
+        {tabs.map((tab, i) => {
+          const isActive = selectedIndex === i
 
-            return (
-              <Pressable
-                key={i}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: isActive }}
-                onPress={() => setSelectedIndex(i)}
-                style={[styles.tabsHeader, isActive && styles.tabsHeaderActive]}
+          return (
+            <Pressable
+              key={i}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: isActive }}
+              onPress={() => setSelectedIndex(i)}
+              style={[styles.tabsHeader, isActive && styles.tabsHeaderActive]}
+            >
+              <Text
+                style={[
+                  styles.tabsHeaderLabel,
+                  isActive && styles.tabsHeaderLabelActive,
+                ]}
               >
-                <Text
-                  style={[
-                    styles.tabsHeaderLabel,
-                    isActive && styles.tabsHeaderLabelActive,
-                  ]}
-                >
-                  {tab.title as string}
-                </Text>
-              </Pressable>
-            )
-          })}
-        </View>
-
-        <View style={styles.content}>
-          {activeTab ? buildChild(activeTab.child) : null}
-        </View>
+                {tab.title as string}
+              </Text>
+            </Pressable>
+          )
+        })}
       </View>
-    )
-  },
-)
+
+      <View style={styles.content}>
+        {activeTab ? buildChild(activeTab.child) : null}
+      </View>
+    </View>
+  )
+}
+
+export const Tabs = createComponentImplementation(TabsApi, RenderTabs)
+export const TabsV1 = createComponentImplementation(TabsApiV1, RenderTabs)
 
 // MARK: Styles
 

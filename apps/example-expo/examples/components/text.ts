@@ -63,5 +63,31 @@ export const textGallery: ComponentGallery = {
         },
       ],
     },
+    {
+      title: 'Protocol v1.0',
+      description: 'Markdown headings and @path from a v1.0 surface',
+      protocol: '1.0',
+      components: [
+        {
+          id: 'root',
+          component: 'Column',
+          children: ['h1', 'h2', 'body', 'bound'],
+        },
+        { id: 'h1', component: 'Text', text: '# Heading 1' },
+        { id: 'h2', component: 'Text', text: '## Heading 2' },
+        {
+          id: 'body',
+          component: 'Text',
+          text: 'Body text rendered from the v1.0 catalog.',
+        },
+        {
+          id: 'bound',
+          component: 'Text',
+          text: { '@path': '/message' },
+          '@accessibility': { label: 'Bound message' },
+        },
+      ],
+      data: { message: 'Bound with @path' },
+    },
   ],
 }

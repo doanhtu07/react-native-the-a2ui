@@ -74,5 +74,29 @@ export const textFieldGallery: ComponentGallery = {
       ],
       data: { text: 'Edit me' },
     },
+    {
+      title: 'Protocol v1.0',
+      description: 'placeholder and @checks from a v1.0 surface',
+      protocol: '1.0',
+      components: [
+        {
+          id: 'root',
+          component: 'TextField',
+          label: 'Email',
+          placeholder: 'you@example.com',
+          value: { '@path': '/email' },
+          '@checks': [
+            {
+              condition: {
+                '@call': 'email',
+                args: { value: { '@path': '/email' } },
+              },
+              message: 'Enter a valid email',
+            },
+          ],
+        },
+      ],
+      data: { email: 'not-an-email' },
+    },
   ],
 }
