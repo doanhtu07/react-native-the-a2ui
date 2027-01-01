@@ -23,7 +23,7 @@
   "dependencies": {
     "@a2ui/web_core": "0.16.1",
     "@faker-js/faker": "^10.6.0",
-    "@react-native-vector-icons/ant-design": "^14.0.0",
+    "@react-native-vector-icons/ant-design": "^14.0.2",
     "@react-native-vector-icons/material-design-icons": "^14.0.0",
     "@the-a2ui/renderer": "workspace:*",
     "@the-polyfills/random-uuid": "^2.0.0",
